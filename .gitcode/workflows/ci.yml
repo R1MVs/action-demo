@@ -1,0 +1,22 @@
+name: Node.js CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: euleros-2.10.1
+    steps:
+      - name: 检出仓库代码
+        uses: checkout-action@0.0.1
+      - name: 配置 Node.js
+        uses: setup-node@0.0.1
+        with:
+          node-version: "20.10.0"
+      - name: 安装依赖
+        run: cd repo_workspace && npm ci
+      - name: 运行测试
+        run: cd repo_workspace && npm test
