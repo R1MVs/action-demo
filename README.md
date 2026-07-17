@@ -23,6 +23,12 @@ push / pull_request
   -> npm test
 ```
 
+首次使用时，需要确认仓库已启用 Actions：
+
+1. 登录 GitCode，打开 [Actions 设置](https://gitcode.com/m0_56712298/action-demo/setting/actions)。
+2. 选择“启用 Actions”并保存。
+3. 再次推送提交，或在 [Actions 页面](https://gitcode.com/m0_56712298/action-demo/actions)手动运行 Workflow。
+
 推送提交即可触发：
 
 ```bash

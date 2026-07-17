@@ -128,6 +128,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   test:
@@ -178,7 +179,7 @@ git commit -m "ci: 添加 GitCode Actions Node.js 流水线"
 
 Run: `git push origin main`
 
-Expected: 推送成功，并由 `push` 事件创建 Workflow Run。
+Expected: 推送成功，并由 `push` 事件创建 Workflow Run；也可以在 Actions 页面手动触发。
 
 - [ ] **Step 2: 查询最新 Run**
 
