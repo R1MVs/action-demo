@@ -8,15 +8,16 @@ on:
 
 jobs:
   test:
-    runs-on: euleros-2.10.1
+    runs-on: [ubuntu-latest, x64, small]
     steps:
       - name: 检出仓库代码
-        uses: checkout-action@0.0.1
+        uses: checkout
       - name: 配置 Node.js
-        uses: setup-node@0.0.1
+        uses: setup-node
         with:
-          node-version: "20.10.0"
+          node-version: "20"
+          cache: npm
       - name: 安装依赖
-        run: cd repo_workspace && npm ci
+        run: npm ci
       - name: 运行测试
-        run: cd repo_workspace && npm test
+        run: npm test
