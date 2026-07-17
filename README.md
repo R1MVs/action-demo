@@ -20,7 +20,22 @@ npm test
 
 ## 同时推送两端
 
-`publish` 远端包含 GitCode 和 GitHub 两个 push URL。推送当前分支：
+Git remote 配置不会随 clone 传播。首次 clone 后配置一次：
+
+```bash
+git remote add github https://github.com/R1MVs/action-demo.git
+git remote add publish https://gitcode.com/m0_56712298/action-demo.git
+git remote set-url --add --push publish https://gitcode.com/m0_56712298/action-demo.git
+git remote set-url --add --push publish https://github.com/R1MVs/action-demo.git
+```
+
+`publish` 远端包含 GitCode 和 GitHub 两个 push URL。确认配置：
+
+```bash
+git remote get-url --all --push publish
+```
+
+之后用一条命令推送当前分支：
 
 ```bash
 git push publish "$(git branch --show-current)"
